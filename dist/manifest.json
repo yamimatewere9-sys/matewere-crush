@@ -1,0 +1,14 @@
+{
+  "name": "MATEWERE CRUSH",
+  "short_name": "Matewere Crush",
+  "description": "Colourful, addictive match-3 candy puzzle game with 120 levels, special combos, daily rewards, and leaderboard.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#38b6ff",
+  "theme_color": "#38b6ff",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

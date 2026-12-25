@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#38b6ff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="MATEWERE CRUSH — Colourful, addictive match-3 candy puzzle game with 120 levels, special combos, daily rewards, and leaderboard." />
+  <title>MATEWERE CRUSH</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-outer" id="app-outer">
+    <!-- Decorative sunny sky & hills backdrop -->
+    <div class="bg-hills" aria-hidden="true">
+      <div class="bg-cloud c1"></div>
+      <div class="bg-cloud c2"></div>
+      <div class="bg-hill h1"></div>
+      <div class="bg-hill h2"></div>
+    </div>
+
+    <div class="app-stage" id="app-stage">
+      <!-- ==================== HOME SCREEN ==================== -->
+      <section class="screen active" id="screen-home" aria-label="Home Screen">
+        <header class="top-bar">
+          <button class="hud-pill" id="btn-profile" type="button" aria-label="Player Profile">
+            <span class="avatar-dot" id="home-avatar">🥭</span>
+            <span class="hud-pill-text" id="home-username">Player</span>
+          </button>
+          <div class="hud-resources">
+            <button class="res-chip" id="btn-lives" type="button" aria-label="Lives">
+              <span>❤️</span>
+              <span id="home-lives">5</span>
+              <span class="res-timer" id="home-life-timer"></span>
+            </button>
+            <button class="res-chip" id="btn-coins" type="button" aria-label="Coins">
+              <span>🪙</span>
+              <span id="home-coins">500</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="home-body">
+          <div class="logo-wrap">
+            <!-- Bespoke MATEWERE CRUSH glossy SVG logo -->
+            <svg class="logo-svg" viewBox="0 0 420 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MATEWERE CRUSH">
+              <defs>
+                <linearGradient id="mwGold" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fff8b0" />
+                  <stop offset="48%" stop-color="#ffd02b" />
+                  <stop offset="100%" stop-color="#f57c00" />
+                </linearGradient>
+                <linearGradient id="mwPink" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ff99ba" />
+                  <stop offset="46%" stop-color="#ff2e63" />
+                  <stop offset="100%" stop-color="#b51243" />
+                </linearGradient>
+                <linearGradient id="mwRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#0ea5e9" />
+                  <stop offset="50%" stop-color="#22c55e" />
+                  <stop offset="100%" stop-color="#f59e0b" />
+                </linearGradient>
+                <linearGradient id="mwBadge" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ff6b81" />
+                  <stop offset="100%" stop-color="#c9184a" />
+                </linearGradient>
+              </defs>
+              <!-- Decorative crown gem & candy sparkles -->
+              <g transform="translate(210, 28)">
+                <path d="M-28 16 L-34 -8 L-14 4 L0 -18 L14 4 L34 -8 L28 16 Z" fill="url(#mwGold)" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round" />
+                <circle cx="0" cy="-18" r="5" fill="#ff3355" stroke="#fff" stroke-width="2" />
+                <circle cx="-34" cy="-8" r="4" fill="#38bdf8" stroke="#fff" stroke-width="1.8" />
+                <circle cx="34" cy="-8" r="4" fill="#4ade80" stroke="#fff" stroke-width="1.8" />
+              </g>
+              <!-- Floating candy stars -->
+              <path d="M36 62 L40 50 L44 62 L56 66 L44 70 L40 82 L36 70 L24 66 Z" fill="#fff48f" stroke="#f59e0b" stroke-width="2" />
+              <path d="M376 58 L380 46 L384 58 L396 62 L384 66 L380 78 L376 66 L364 62 Z" fill="#7dd3fc" stroke="#2563eb" stroke-width="2" />
+              <circle cx="62" cy="140" r="8" fill="#4ade80" stroke="#fff" stroke-width="2.5" />
+              <circle cx="362" cy="138" r="7" fill="#f472b6" stroke="#fff" stroke-width="2.5" />
+
+              <!-- Rainbow pill halo behind logo -->
+              <rect x="26" y="42" width="368" height="122" rx="46" fill="url(#mwRibbon)" stroke="#fff" stroke-width="5" opacity="0.96" />
+              <rect x="34" y="50" width="352" height="106" rx="40" fill="#fffdf6" stroke="#ffbe0b" stroke-width="3.5" />
+
+              <!-- MATEWERE -->
+              <text x="210" y="99" text-anchor="middle" font-family="'Trebuchet MS', 'Arial Rounded MT Bold', system-ui, sans-serif" font-weight="900" font-size="50" letter-spacing="1.5" stroke="#7c2d12" stroke-width="9" stroke-linejoin="round" paint-order="stroke" fill="url(#mwGold)">MATEWERE</text>
+              <text x="210" y="99" text-anchor="middle" font-family="'Trebuchet MS', 'Arial Rounded MT Bold', system-ui, sans-serif" font-weight="900" font-size="50" letter-spacing="1.5" fill="url(#mwGold)">MATEWERE</text>
+
+              <!-- CRUSH ribbon badge -->
+              <rect x="92" y="108" width="236" height="50" rx="25" fill="url(#mwBadge)" stroke="#fff" stroke-width="4" />
+              <text x="210" y="145" text-anchor="middle" font-family="'Trebuchet MS', 'Arial Rounded MT Bold', system-ui, sans-serif" font-weight="900" font-size="37" letter-spacing="4" stroke="#680a26" stroke-width="6" stroke-linejoin="round" paint-order="stroke" fill="#ffffff">CRUSH</text>
+            </svg>
+            <div class="logo-sub-stats">
+              <span class="mini-badge">⭐ <span id="home-stars">0</span> / 360</span>
+              <span class="mini-badge">🏆 Best <span id="home-best">0</span></span>
+            </div>
+          </div>
+
+          <nav class="home-menu" aria-label="Main Menu">
+            <button class="btn-candy btn-play" id="btn-play" type="button">
+              <span>▶</span>
+              <span id="btn-play-label">PLAY · LVL 1</span>
+            </button>
+
+            <div class="home-grid-2">
+              <button class="btn-candy btn-green" id="btn-levels" type="button">
+                <span class="btn-emoji">🗺️</span>
+                <span>LEVELS</span>
+              </button>
+              <button class="btn-candy btn-gold" id="btn-daily-rewards" type="button">
+                <span class="btn-emoji">🎁</span>
+                <span>DAILY REWARDS</span>
+                <span class="notif-dot" id="daily-notif" style="display:none;"></span>
+              </button>
+              <button class="btn-candy btn-blue" id="btn-leaderboard" type="button">
+                <span class="btn-emoji">🏆</span>
+                <span>LEADERBOARD</span>
+              </button>
+              <button class="btn-candy btn-berry" id="btn-settings" type="button">
+                <span class="btn-emoji">⚙️</span>
+                <span>SETTINGS</span>
+              </button>
+            </div>
+          </nav>
+
+          <button class="daily-strip" id="btn-daily-challenge" type="button">
+            <div class="daily-strip-left">
+              <span class="daily-strip-icon">📅</span>
+              <div>
+                <div class="daily-strip-title">DAILY CHALLENGE</div>
+                <div class="daily-strip-sub" id="daily-challenge-sub">Fresh puzzle · +350 Coins</div>
+              </div>
+            </div>
+            <span class="daily-strip-cta" id="daily-challenge-cta">PLAY</span>
+          </button>
+        </main>
+      </section>
+
+      <!-- ==================== LEVEL MAP SCREEN ==================== -->
+      <section class="screen" id="screen-map" aria-label="Level Map">
+        <div class="map-header">
+          <button class="btn-icon" id="btn-map-back" type="button" aria-label="Back to Home">←</button>
+          <h2 class="map-title">LEVEL MAP</h2>
+          <div class="res-chip" id="map-stars-chip">⭐ <span id="map-total-stars">0</span></div>
+        </div>
+        <div class="kingdom-tabs" id="kingdom-tabs"></div>
+        <div class="map-scroll" id="map-scroll">
+          <div class="map-kingdom-banner">
+            <span class="map-kingdom-name" id="map-kingdom-name">Sunrise Orchard</span>
+          </div>
+          <div class="level-grid" id="level-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== GAMEPLAY SCREEN ==================== -->
+      <section class="screen" id="screen-game" aria-label="Game Board">
+        <div class="game-top">
+          <button class="btn-icon" id="btn-game-pause" type="button" aria-label="Pause Game">☰</button>
+          <div class="game-hud-card">
+            <div class="moves-box" id="moves-box">
+              <div class="moves-num" id="game-moves">20</div>
+              <div class="moves-lbl">Moves</div>
+            </div>
+            <div class="goals-row" id="game-goals"></div>
+          </div>
+          <button class="btn-icon" id="btn-game-sound" type="button" aria-label="Toggle Sound">🔊</button>
+        </div>
+
+        <div class="score-bar-wrap">
+          <div class="score-bar-top">
+            <span class="score-lvl-tag" id="game-level-label">LEVEL 1</span>
+            <span class="score-val" id="game-score">0</span>
+          </div>
+          <div class="star-track">
+            <div class="star-fill" id="star-fill"></div>
+            <span class="star-marker" id="star-mark-1" style="left:50%">★</span>
+            <span class="star-marker" id="star-mark-2" style="left:75%">★</span>
+            <span class="star-marker" id="star-mark-3" style="left:97%">★</span>
+          </div>
+        </div>
+
+        <div class="booster-hint-bar" id="booster-hint-bar">Tap a candy to use booster</div>
+
+        <div class="board-area">
+          <div class="board-frame" id="board-frame">
+            <canvas id="game-canvas"></canvas>
+            <div class="combo-banner" id="combo-banner">SWEET!</div>
+          </div>
+        </div>
+
+        <div class="boosters-bar">
+          <button class="booster-btn" data-booster="hammer" id="bst-hammer" type="button">
+            <span class="booster-badge" id="cnt-hammer">3</span>
+            <span class="booster-emoji">🔨</span>
+            <span class="booster-lbl">Hammer</span>
+          </button>
+          <button class="booster-btn" data-booster="swap" id="bst-swap" type="button">
+            <span class="booster-badge" id="cnt-swap">3</span>
+            <span class="booster-emoji">🔀</span>
+            <span class="booster-lbl">Swap</span>
+          </button>
+          <button class="booster-btn" data-booster="rainbow" id="bst-rainbow" type="button">
+            <span class="booster-badge" id="cnt-rainbow">2</span>
+            <span class="booster-emoji">🌈</span>
+            <span class="booster-lbl">Rainbow</span>
+          </button>
+          <button class="booster-btn" data-booster="shuffle" id="bst-shuffle" type="button">
+            <span class="booster-badge" id="cnt-shuffle">3</span>
+            <span class="booster-emoji">🎲</span>
+            <span class="booster-lbl">Shuffle</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+    <!-- Daily Rewards Modal -->
+    <div class="modal-backdrop" id="modal-daily">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 class="modal-title">🎁 Daily Rewards</h3>
+          <button class="modal-close" data-close="modal-daily" type="button">✕</button>
+        </div>
+        <div class="rewards-grid" id="rewards-grid"></div>
+        <button class="btn-candy btn-green" id="btn-claim-daily" style="width:100%" type="button">CLAIM REWARD</button>
+        <p class="modal-note" id="daily-streak-note">Come back every day for bigger rewards!</p>
+      </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div class="modal-backdrop" id="modal-leaderboard">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 class="modal-title">🏆 Leaderboard</h3>
+          <button class="modal-close" data-close="modal-leaderboard" type="button">✕</button>
+        </div>
+        <div class="lb-tabs">
+          <button class="lb-tab active" data-lb="stars" type="button">By Stars ⭐</button>
+          <button class="lb-tab" data-lb="highScore" type="button">High Score 🔥</button>
+        </div>
+        <div class="lb-list" id="lb-list"></div>
+        <p class="modal-note">Your score updates live as you crush levels! (Local rankings synced offline.)</p>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-backdrop" id="modal-settings">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 class="modal-title">⚙️ Settings</h3>
+          <button class="modal-close" data-close="modal-settings" type="button">✕</button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-label">
+            <span class="setting-title">Background Music</span>
+            <span class="setting-desc">Cheerful tropical melody</span>
+          </div>
+          <button class="toggle-switch on" id="tgl-music" type="button" aria-label="Toggle music"></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-label">
+            <span class="setting-title">Sound Effects</span>
+            <span class="setting-desc">Matches, blasts & fanfare</span>
+          </div>
+          <button class="toggle-switch on" id="tgl-sfx" type="button" aria-label="Toggle sound effects"></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-label">
+            <span class="setting-title">Vibration / Haptics</span>
+            <span class="setting-desc">Tactile punch on Android</span>
+          </div>
+          <button class="toggle-switch on" id="tgl-haptics" type="button" aria-label="Toggle vibration"></button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-label">
+            <span class="setting-title">Performance Mode</span>
+            <span class="setting-desc">Lighter FX for low-end phones</span>
+          </div>
+          <button class="toggle-switch" id="tgl-perf" type="button" aria-label="Toggle performance mode"></button>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-candy btn-soft" id="btn-reset-save" type="button">Reset Game Progress</button>
+        </div>
+        <p class="modal-note">MATEWERE CRUSH v1.0 · Auto-save enabled</p>
+      </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal-backdrop" id="modal-profile">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 class="modal-title">👤 Player Profile</h3>
+          <button class="modal-close" data-close="modal-profile" type="button">✕</button>
+        </div>
+        <label style="font-size:12px;font-weight:800;color:var(--ink-soft);">USERNAME</label>
+        <input class="input-candy" id="input-username" maxlength="16" placeholder="Enter your name" />
+        <label style="display:block;font-size:12px;font-weight:800;color:var(--ink-soft);margin-top:12px;">CHOOSE AVATAR</label>
+        <div class="avatar-picker" id="avatar-picker"></div>
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-box-val" id="prof-stars">0</div>
+            <div class="stat-box-lbl">Total Stars</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-val" id="prof-won">0</div>
+            <div class="stat-box-lbl">Levels Won</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-val" id="prof-high">0</div>
+            <div class="stat-box-lbl">High Score</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-val" id="prof-combo">0x</div>
+            <div class="stat-box-lbl">Best Combo</div>
+          </div>
+        </div>
+        <button class="btn-candy btn-green" id="btn-save-profile" style="width:100%" type="button">SAVE PROFILE</button>
+      </div>
+    </div>
+
+    <!-- Lives / Coins Refill Modal -->
+    <div class="modal-backdrop" id="modal-lives">
+      <div class="modal-card text-center">
+        <div class="modal-header">
+          <h3 class="modal-title">❤️ Lives & Shop</h3>
+          <button class="modal-close" data-close="modal-lives" type="button">✕</button>
+        </div>
+        <div style="font-size:44px;margin:4px 0;">❤️ <span id="shop-lives">5</span>/5</div>
+        <p style="font-size:13px;font-weight:700;color:var(--ink-soft);margin:0 0 12px;" id="shop-life-status">Lives are full!</p>
+        <div class="modal-actions">
+          <button class="btn-candy btn-green" id="btn-refill-lives" type="button">Refill Lives · 200 🪙</button>
+          <button class="btn-candy btn-gold" id="btn-buy-hammers" type="button">+2 Hammers · 180 🪙</button>
+          <button class="btn-candy btn-blue" id="btn-buy-swaps" type="button">+2 Free Swaps · 160 🪙</button>
+          <button class="btn-candy btn-berry" id="btn-buy-rainbow" type="button">+1 Rainbow · 240 🪙</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pause Modal -->
+    <div class="modal-backdrop" id="modal-pause">
+      <div class="modal-card text-center">
+        <div class="modal-header">
+          <h3 class="modal-title" id="pause-title">Paused</h3>
+          <button class="modal-close" data-close="modal-pause" type="button">✕</button>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-candy btn-green" id="btn-resume" type="button">▶ Resume</button>
+          <button class="btn-candy btn-gold" id="btn-restart" type="button">↻ Restart Level</button>
+          <button class="btn-candy btn-blue" id="btn-pause-map" type="button">🗺️ Level Map</button>
+          <button class="btn-candy btn-soft" id="btn-pause-home" type="button">🏠 Home</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Victory Modal -->
+    <div class="modal-backdrop" id="modal-win">
+      <div class="modal-card text-center">
+        <h3 class="modal-title" style="font-size:26px;color:#d97706;">🎉 SWEET VICTORY!</h3>
+        <div class="win-stars">
+          <span class="win-star" id="win-s1">★</span>
+          <span class="win-star mid" id="win-s2">★</span>
+          <span class="win-star" id="win-s3">★</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box">
+            <div class="stat-box-val" id="win-score">0</div>
+            <div class="stat-box-lbl">Score</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-val" id="win-coins">+0</div>
+            <div class="stat-box-lbl">Coins Earned</div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-candy btn-green" id="btn-win-next" type="button">▶ Next Level</button>
+          <button class="btn-candy btn-gold" id="btn-win-replay" type="button">↻ Play Again</button>
+          <button class="btn-candy btn-soft" id="btn-win-map" type="button">🗺️ Level Map</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Out of Moves / Lose Modal -->
+    <div class="modal-backdrop" id="modal-lose">
+      <div class="modal-card text-center">
+        <h3 class="modal-title" style="font-size:24px;color:#be123c;">😢 Out of Moves!</h3>
+        <p style="font-size:13px;font-weight:700;color:var(--ink-soft);margin:4px 0 10px;">So close! Keep your combo rolling.</p>
+        <div class="stat-box" style="margin-bottom:12px;">
+          <div class="stat-box-val" id="lose-score">0</div>
+          <div class="stat-box-lbl">Final Score</div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-candy btn-gold" id="btn-add-moves" type="button">+5 Moves · 150 🪙</button>
+          <button class="btn-candy btn-green" id="btn-lose-retry" type="button">↻ Retry Level</button>
+          <button class="btn-candy btn-soft" id="btn-lose-map" type="button">🗺️ Level Map</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="confetti-canvas"></canvas>
+  <div class="toast" id="toast"></div>
+
+  <script src="audio.js"></script>
+  <script src="storage.js"></script>
+  <script src="levels.js"></script>
+  <script src="engine.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>
